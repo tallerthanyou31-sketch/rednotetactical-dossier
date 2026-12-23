@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Note Dossier</title>
+<style>
+:root{--crimson:#7a0f0f;--obsidian:#0b0b0d;--charcoal:#1c1c20;--ink:#e8e6e3;--muted:#9a9698;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--obsidian);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,var(--crimson),var(--obsidian));padding:32px 20px;border-bottom:2px solid var(--crimson)}
+header h1{margin:0;font-size:2rem;letter-spacing:.06em}
+header p{margin:6px 0 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:var(--charcoal);position:sticky;top:0}
+nav button{background:transparent;color:var(--ink);border:1px solid var(--crimson);padding:8px 14px;cursor:pointer;border-radius:4px;font-size:.95rem}
+nav button.active,nav button:hover{background:var(--crimson)}
+main{max-width:900px;margin:0 auto;padding:24px 20px 60px}
+section{display:none}
+section.active{display:block}
+h2{color:var(--crimson);border-bottom:1px solid var(--crimson);padding-bottom:4px;margin-top:32px}
+h3{color:#d9a3a3;margin-bottom:6px}
+ul{padding-left:20px}
+.card{background:var(--charcoal);border-left:4px solid var(--crimson);padding:14px 18px;margin:12px 0;border-radius:4px}
+.stat{display:inline-block;background:var(--obsidian);border:1px solid #333;padding:6px 10px;margin:4px 6px 4px 0;border-radius:4px;font-size:.9rem}
+.placeholder{color:var(--muted);font-style:italic}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{border-bottom:1px solid #333;padding:8px;text-align:left;vertical-align:top}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>RED NOTE DOSSIER</h1>
+<p>Tactical base dossier. Source: Notion, Dossier Site Content (Red Note v2.4).</p>
+</header>
+<nav>
+<button class="active" data-tab="tab1">1. Dossier</button>
+<button data-tab="tab2">2. Gear</button>
+<button data-tab="tab3">3. Threat Matrix</button>
+<button data-tab="tab4">4. Field Logs</button>
+<button data-tab="tab5">5. Base Status</button>
+<button data-tab="tab6">Hellcat Savings Plan</button>
+</nav>
+<main>
+
+<section id="tab1" class="active">
+<h2>Red Note Summary</h2>
+<ul>
+<li>Male vigilante hero. No supernatural powers. Edge is preparation, intelligence, and cutting-edge tech.</li>
+<li>Taller than Apex and Stopwatch. Tony Stark-level IQ.</li>
+<li>AI companion: ZO V.2, built into the hoodie. Runs tactical systems and voice commands.</li>
+<li>Revenue about $1.5k to $3.2k per month (bounties and repairs). Bills and rent come first, then suit tech operations. Routine suit maintenance costs $40 to $60 per month; operational upgrades are funded by the pipeline.</li>
+<li>Works from THE WORKSHOP (see Base Status).</li>
+<li>Primary arch-nemesis: Null (aka The Glitch).</li>
+<li>Relationship with Stopwatch and Apex: independent operators who share a trio, with ad hoc coordination.</li>
+</ul>
+<h2>Suit Specs</h2>
+<div class="card">
+<ul>
+<li>Armor: deep crimson (#7a0f0f) ballistic fabric, flexible yet high-grade armor.</li>
+<li>Circuitry: obsidian and charcoal Celtic labyrinthine circuit engravings that carry power and data through the garment.</li>
+<li>Helmet: Modular Helmet Expansion, Unified Spec v2.4. Converts the half-mask into a full ballistic helmet on command.</li>
+<li>HUD: H.E.L.M. (High-Density Enhanced Localization Matrix) for threat identification and target locking. Dual-mode lenses: Active Red Lumen Combat Mode and Stealth Off Mode.</li>
+<li>Gauntlet: OLED tactical display on the left forearm.</li>
+<li>Shield: retractable carbon-graphene shield, deploys in 0.15 seconds from the left forearm.</li>
+<li>Respiratory: modular CBRN half-mask with twist-lock filters and hermetic pneumatic seal.</li>
+</ul>
+</div>
+<h2>Power Budget</h2>
+<p><span class="stat">Battery: 1,500 Wh</span><span class="stat">Average load: 250 W (about 6 h nominal)</span></p>
+<table>
+<tr><th>Mode</th><th>Draw</th><th>Runtime</th></tr>
+<tr><td>Recon / Ghost</td><td>50 W</td><td>n/a in source</td></tr>
+<tr><td>Shadow / Trauma</td><td>300 W</td><td>about 5 h</td></tr>
+<tr><td>Foresight / Architect</td><td>350 W</td><td>about 4.3 h</td></tr>
+<tr><td>Breach / Quarantine</td><td>450 W</td><td>about 3.3 h</td></tr>
+</table>
+<p>Gear draw: Mag-Grip boots 150 W continuous, Pneumatic helmet expansion 75 W, H.E.L.M. targeting array 45 W.</p>
+<h2>Gear Latency</h2>
+<p><span class="stat">Shield deploy: 0.15 s</span><span class="stat">Helmet expansion: 0.42 s</span><span class="stat">Rope dart deployment: 0.35 s (right bracer mount)</span></p>
+<h2>Agility and Combat Stats</h2>
+<p><span class="stat">Combat IQ: 9.4/10</span><span class="stat">Reflexes: 9.1/10</span><span class="stat">Durability: 6.8/10</span><span class="stat">Stamina: 8.5/10</span><span class="stat">Stealth: 8.9/10</span></p>
+<p>Profile: preparation-driven tactics, parkour and high-vantage leaps via Mag-Grip boots, rooftop traversal via the rope dart.</p>
+</section>
+
+<section id="tab2">
+<h2>JQ Bracer (Rope-Dart and Winch)</h2>
+<div class="card">
+<ul>
+<li>Variant of the rope dart, mounted on the right-sleeve JQ bracer mount (locked in). Deployment 0.35 s.</li>
+<li>Mechanism: flat-spool micro-winch, magnetic guide rails, tungsten-carbide dart tip, braided high-tensile micro-cable.</li>
+<li>Cable: at least 1 inch thick, rated to support full bodyweight. Built for traversal and grappling.</li>
+<li>Launch powered by the hoodie circuit engravings.</li>
+<li>Aesthetic: deep crimson (#7a0f0f) casing with matte obsidian circuit traces.</li>
+<li>Weakness: Null's EMP aura is a hard override. It kills the motorized reel entirely.</li>
+</ul>
+</div>
+<h2>Mag-Grip Shock-Absorbing Boots</h2>
+<div class="card">
+<ul>
+<li>Micro-magnetic arrays embedded in reinforced carbon-rubber soles, wired through the suit power bus.</li>
+<li>Activation: foot-flex pressure sensors plus a sub-vocal ZO V.2 cue. Sprint up metal or rebar-reinforced walls and girders.</li>
+<li>Polarity reversal: pulse kick for vertical launches and dismounts.</li>
+<li>Kinetic-dampening viscoelastic inserts absorb landing force.</li>
+<li>Specs: 150 W continuous draw, 4 hours active field runtime, 500 kg peak impact tolerance.</li>
+<li>Origin: built after Null escaped down a 20-foot vertical drop that Red Note could not absorb without gear.</li>
+</ul>
+</div>
+<h2>Pneumatic Actuation Modules</h2>
+<div class="card">
+<ul>
+<li>Used in the Modular Helmet Expansion (Unified Spec v2.4): 4-piece telescoping carbon-composite segments.</li>
+<li>Twin micro-pneumatic canisters at the jawline. Deployment time: 0.42 seconds. H.E.L.M. stays online through the transition.</li>
+<li>Pneumatic Kinetic-Booster (boots): dual-chamber micro-compressed reservoirs for up to 20-25 feet of vertical leap clearance.</li>
+<li>Maintenance: segments must be cleaned and checked after every deployment. Dirt or moisture is the most common failure mode.</li>
+</ul>
+</div>
+</section>
+
+<section id="tab3">
+<h2>Null (The Glitch): EMP Specs</h2>
+<div class="card">
+<ul>
+<li>Type: rogue living EMP and prototype glitch. Primary arch-nemesis of Red Note.</li>
+<li>Field type: sustained aura. Tethered to Null's presence; dissipates when he leaves.</li>
+<li>Pulse mechanism: hard override. Kills all high-tech gear in range, including the operator's suit.</li>
+<li>Aura: 30 ft sustained, 100 ft burst. Burst recharge: 45 s cooldown.</li>
+<li>Concrete dampening: 40%. Faraday vault lining is the only hard stop.</li>
+<li>Feeds on Red Note's power draw. Heavy suit use makes him stronger.</li>
+<li>Motivation: wants to reset the timeline to before Red Note and Stopwatch existed.</li>
+</ul>
+</div>
+<h2>Accelerant (Kinetic)</h2>
+<div class="card">
+<ul>
+<li>Independent operative and urban street runner.</li>
+<li>Built for high-velocity kinetic displacement and friction-based sprint vectors.</li>
+<li>Amber glowing circuitry and heat-dissipating exhaust channels.</li>
+<li>Gear: oversized charcoal tech hoodie, industrial gas mask with dual canister filters, amber-accented high-top sneakers.</li>
+</ul>
+</div>
+<h2>Greed (Global Black Market Ops)</h2>
+<div class="card">
+<ul>
+<li>The incarnation of the deadly sin.</li>
+<li>World black market controller, operating from a high-end penthouse.</li>
+<li>Untouchable power broker. Red Note knows Greed exists, views him as untouchable, and is tracking him while staying under the radar.</li>
+<li>Tone: grounded in human power, not mythic-tier.</li>
+</ul>
+</div>
+</section>
+
+<section id="tab4">
+<h2>Field Logs</h2>
+<div class="card">
+<h3>Unmasked Revenue Attempt</h3>
+<p class="placeholder">Status: placeholder. Log content to be added.</p>
+<p>Source note: an existing draft titled "Field Log: Commercial Bottleneck and Cognitive Disconnect (Unmasked Revenue Attempt)" exists in Bruce's Memory Hub. Use it as the source when the log is finalized.</p>
+</div>
+</section>
+
+<section id="tab5">
+<h2>THE WORKSHOP</h2>
+<p>Off-grid abandoned regional facility, rural East Texas.</p>
+<p>Base layout: detached metal bay (ground level) and a two-level former factory with a subterranean vault (underground).</p>
+<p>Dynamics: encrypted field comms channel, civilian identities compartmentalized, Null is the adversary.</p>
+<h2>Sectors</h2>
+<table>
+<tr><th>Sector</th><th>Name</th><th>Function</th></tr>
+<tr><td>A</td><td>Upper Fabrication Bay</td><td>Assembly, ballistic suit tuning, and final QA.</td></tr>
+<tr><td>B</td><td>Truck Bay</td><td>Rear freight dock where the 2018 Silver Ford F-150 Sport 4x4 is staged for fast departure.</td></tr>
+<tr><td>C</td><td>Subterranean Data Vault</td><td>Server and telemetry core running ZO V.2, Faraday-shielded against Null.</td></tr>
+<tr><td>D</td><td>Calibration and Maintenance Station</td><td>H.E.L.M. calibration and helmet pneumatic maintenance, with filtered positive-pressure air.</td></tr>
+<tr><td>E</td><td>Project JQ Fabrication Bench</td><td>Rope dart and bracer micro-winch, cable, and dart tip work.</td></tr>
+<tr><td>F</td><td>Mag-Grip Boot Charging and Coil-Alignment Jig</td><td>Charging, coil alignment, and kinetic layer testing.</td></tr>
+<tr><td>G</td><td>Ballistic Tailor Station</td><td>Suit weaving, circuit routing, and trauma plate care.</td></tr>
+<tr><td>H</td><td>Supply and Budget Racks</td><td>Flipped parts inventory, scrap stock, consumables, and the operating cash box.</td></tr>
+<tr><td>I</td><td>Upper Assembly Floor</td><td>Indoor agility, CQC, hurdle geometry, and parkour lines.</td></tr>
+<tr><td>J</td><td>Piney Woods Tree Line Perimeter</td><td>3-acre outdoor endurance loop and live ballistics lane.</td></tr>
+</table>
+</section>
+
+<section id="tab6">
+<h2>Hellcat Savings Plan</h2>
+<div class="card">
+<p>Target: $95,000 for the Dodge Challenger SRT Hellcat (Matte Black Widebody).</p>
+<h3>Allocation</h3>
+<ul>
+<li>40% of the base pipeline income ($600 to $1,280 per month).</li>
+<li>50% of bounty payouts from Pipeline B (Air-Gapped Vulnerability Bounties).</li>
+</ul>
+<h3>Timeline</h3>
+<ul>
+<li>Conservative: approximately 6.5 years.</li>
+<li>With consistent bounties: approximately 3.5 years.</li>
+</ul>
+</div>
+</section>
+
+</main>
+<footer>Red Note Dossier. Canonical content from Notion, Dossier Site Content.</footer>
+<script>
+document.querySelectorAll('nav button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');});
+    document.querySelectorAll('section').forEach(function(s){s.classList.remove('active');});
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
