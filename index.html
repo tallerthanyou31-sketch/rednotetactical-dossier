@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Red Note Dossier</title>
 <style>
-:root{--crimson:#7a0f0f;--obsidian:#0b0b0d;--charcoal:#1c1c20;--ink:#e8e6e3;--muted:#9a9698;}
+:root{--crimson:#7a0f0f;--crimson-glow:rgba(122,15,15,.85);--obsidian:#0b0b0d;--charcoal:#1c1c20;--ink:#e8e6e3;--muted:#9a9698;--bp:#63d6ff;}
 *{box-sizing:border-box}
-body{margin:0;background:var(--obsidian);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;padding-top:58px}
+body{margin:0;background:var(--obsidian);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;padding-top:58px;transition:background .4s,color .4s}
 #fund{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--obsidian);border-bottom:2px solid var(--crimson);padding:8px 20px 6px}
 #fund .row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.78rem;letter-spacing:.08em;color:var(--ink);margin-bottom:5px;flex-wrap:wrap}
 #fund .label{font-weight:700}
@@ -21,10 +21,25 @@ body{margin:0;background:var(--obsidian);color:var(--ink);font-family:system-ui,
 header{background:linear-gradient(135deg,var(--crimson),var(--obsidian));padding:32px 20px;border-bottom:2px solid var(--crimson)}
 header h1{margin:0;font-size:2rem;letter-spacing:.06em}
 header p{margin:6px 0 0;color:var(--muted)}
-nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:var(--charcoal);position:sticky;top:58px;z-index:50}
-nav button{background:transparent;color:var(--ink);border:1px solid var(--crimson);padding:8px 14px;cursor:pointer;border-radius:4px;font-size:.95rem}
-nav button.active,nav button:hover{background:var(--crimson)}
-main{max-width:900px;margin:0 auto;padding:24px 20px 60px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 20px;background:var(--charcoal);position:sticky;top:58px;z-index:50;box-shadow:0 2px 0 var(--crimson)}
+nav::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:2px;background:linear-gradient(90deg,transparent,var(--crimson),transparent,var(--crimson),transparent);background-size:200% 100%;animation:flow 4s linear infinite;pointer-events:none}
+@keyframes flow{from{background-position:0 0}to{background-position:200% 0}}
+nav button{position:relative;background:transparent;color:var(--ink);border:1px solid var(--crimson);padding:8px 14px 8px 22px;cursor:pointer;border-radius:4px;font-size:.95rem;transition:box-shadow .25s,background .25s}
+nav button::before{content:'';position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--crimson);transition:box-shadow .25s,background .25s}
+nav button::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:0;background:var(--crimson);box-shadow:0 0 6px var(--crimson);transition:height .3s}
+nav button:hover,nav button.active{background:var(--crimson);box-shadow:0 0 8px var(--crimson-glow),0 0 18px rgba(122,15,15,.5)}
+nav button:hover::before,nav button.active::before{background:#ff5a4a;box-shadow:0 0 8px #ff5a4a;animation:pulse 1.6s infinite}
+nav button.active::after{height:14px;animation:trace 1.2s ease-in-out infinite}
+@keyframes trace{0%,100%{opacity:.35}50%{opacity:1}}
+.bp-switch{margin-left:auto;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.78rem;letter-spacing:.12em;color:var(--muted);user-select:none}
+.bp-switch input{position:absolute;opacity:0;pointer-events:none}
+.bp-switch .track{position:relative;width:38px;height:18px;border:1px solid var(--crimson);border-radius:10px;background:var(--obsidian);transition:background .3s}
+.bp-switch .knob{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--crimson);transition:transform .3s,background .3s}
+.bp-switch input:checked + .track{background:#06202c;border-color:var(--bp)}
+.bp-switch input:checked + .track .knob{transform:translateX(20px);background:var(--bp);box-shadow:0 0 8px var(--bp)}
+.bp-switch input:focus-visible + .track{outline:2px solid var(--bp)}
+.bp-switch .lbl{color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:24px 20px 60px;position:relative;z-index:2}
 section{display:none}
 section.active{display:block}
 h2{color:var(--crimson);border-bottom:1px solid var(--crimson);padding-bottom:4px;margin-top:32px}
@@ -34,9 +49,55 @@ ul{padding-left:20px}
 .placeholder{color:var(--muted);font-style:italic}
 blockquote{color:var(--muted);border-left:3px solid var(--crimson);margin:0;padding:4px 12px}
 a{color:#d9a3a3}
-footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px;position:relative;z-index:2}
 #status{color:var(--muted);padding:20px}
-@media (max-width:600px){body{padding-top:70px}nav{top:70px}}
+.bp-only{display:none}
+body.bp .bp-only{display:inline-block}
+/* BLUEPRINT MODE */
+body.bp{background-color:#041018;background-image:linear-gradient(rgba(99,214,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(99,214,255,.10) 1px,transparent 1px),linear-gradient(rgba(99,214,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,214,255,.04) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px;color:#cfeeff;text-shadow:0 0 6px rgba(99,214,255,.25)}
+body.bp::before{content:'';position:fixed;inset:76px 10px 10px;border:1px dashed rgba(99,214,255,.35);pointer-events:none;z-index:1}
+body.bp::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:200;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+body.bp header{background:linear-gradient(135deg,rgba(99,214,255,.10),rgba(4,16,24,.95));border-bottom:2px solid var(--bp)}
+body.bp header h1{color:var(--bp);text-shadow:0 0 10px rgba(99,214,255,.6)}
+body.bp header p{color:#7fb6cc}
+body.bp nav{background:rgba(4,16,24,.92);box-shadow:0 2px 0 var(--bp)}
+body.bp nav button{border-color:var(--bp);color:#cfeeff}
+body.bp nav button:hover,body.bp nav button.active{background:rgba(99,214,255,.15);box-shadow:0 0 10px rgba(99,214,255,.5)}
+body.bp nav button::before{background:var(--bp)}
+body.bp nav button:hover::before,body.bp nav button.active::before{background:var(--bp);box-shadow:0 0 8px var(--bp)}
+body.bp nav button::after{background:var(--bp);box-shadow:0 0 6px var(--bp)}
+body.bp nav::after{background:linear-gradient(90deg,transparent,var(--bp),transparent)}
+body.bp .bp-switch .lbl{color:var(--bp)}
+body.bp h2{color:var(--bp);border-bottom-color:var(--bp)}
+body.bp h3{color:#9fe3ff}
+body.bp .card{background:rgba(4,22,34,.82);border:1px solid rgba(99,214,255,.35);border-left:4px solid var(--bp)}
+body.bp blockquote{border-left-color:var(--bp);color:#7fb6cc}
+body.bp a{color:var(--bp)}
+body.bp footer{color:#7fb6cc}
+body.bp .fine{color:#7fb6cc}
+/* Blueprint viewer */
+.bpv{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:720px){.bpv{grid-template-columns:1fr 1fr}}
+.bpv .plate{background:rgba(4,22,34,.85);border:1px solid rgba(99,214,255,.35);border-radius:4px;padding:12px}
+.bpv .plate h3{margin:0 0 6px;color:var(--bp);letter-spacing:.08em}
+.bpv svg{width:100%;height:auto;display:block}
+.bpv .gl{stroke:var(--bp);fill:none;stroke-width:1.6;filter:drop-shadow(0 0 3px rgba(99,214,255,.6))}
+.bpv .gl-thin{stroke:rgba(99,214,255,.55);fill:none;stroke-width:.8;stroke-dasharray:3 3}
+.bpv .cross{stroke:rgba(99,214,255,.45);stroke-width:.7}
+.bpv .dim{fill:#7fb6cc;font-size:9px;letter-spacing:.06em}
+.bpv .part{cursor:pointer;outline:none}
+.bpv .part .hit{fill:rgba(99,214,255,.05);stroke:none}
+.bpv .part circle.dot{fill:#041018;stroke:var(--bp);stroke-width:1.4;transition:fill .2s,r .2s}
+.bpv .part .leader{stroke:rgba(99,214,255,.6);stroke-width:.8;fill:none}
+.bpv .part .lab{fill:#cfeeff;font-size:10px;letter-spacing:.08em}
+.bpv .part:hover .dot,.bpv .part:focus .dot,.bpv .part.sel .dot{fill:var(--crimson);stroke:#ff5a4a;filter:drop-shadow(0 0 4px #ff5a4a)}
+.bpv .part:hover .hit,.bpv .part:focus .hit,.bpv .part.sel .hit{fill:rgba(255,90,74,.08)}
+.bpv .part:hover .lab,.bpv .part:focus .lab,.bpv .part.sel .lab{fill:#fff}
+.bpv .crimsonDot{fill:var(--crimson);filter:drop-shadow(0 0 3px #ff5a4a)}
+#bp-info{margin-top:14px;min-height:88px;background:rgba(4,22,34,.9);border:1px solid rgba(99,214,255,.35);border-left:4px solid var(--bp);padding:12px 16px;border-radius:4px}
+#bp-info .t{color:var(--bp);letter-spacing:.1em;font-size:.85rem;margin:0 0 4px}
+#bp-info .b{margin:0;color:#cfeeff;font-size:.95rem}
+.fine{color:#7fb6cc;font-size:.8rem}
 </style>
 </head>
 <body>
@@ -62,10 +123,100 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
 <button data-tab="tab4">4. Field Logs</button>
 <button data-tab="tab5">5. Base Status</button>
 <button data-tab="tab6">Hellcat Savings Plan</button>
+<button class="bp-only" data-tab="bpview">Blueprint Viewer</button>
+<label class="bp-switch" title="Toggle blueprint wireframe mode">
+  <input type="checkbox" id="bp-toggle">
+  <span class="track" aria-hidden="true"><span class="knob"></span></span>
+  <span class="lbl">BLUEPRINT MODE</span>
+</label>
 </nav>
 <main>
 <div id="status">Loading dossier content...</div>
 <div id="content"></div>
+<section id="bpview">
+  <h2>Tactical Blueprint Viewer</h2>
+  <p class="fine">Hover, focus, or tap a part node to read its spec. Covert-9 specs come from the Notion sidearm page. The Onyx Edge blade (3.4 inch reverse tanto flipper, CPM-20CV steel) comes from the operator brief. Other Onyx Edge parts are illustrative and not yet confirmed.</p>
+  <div class="bpv">
+    <div class="plate">
+      <h3>COVERT-9 TACTICAL SIDEARM</h3>
+      <svg viewBox="0 0 420 240" role="img" aria-label="Covert-9 wireframe with part nodes">
+        <line class="cross" x1="0" y1="120" x2="420" y2="120"/>
+        <line class="cross" x1="210" y1="0" x2="210" y2="240"/>
+        <path class="gl" d="M90 88 L330 88 L345 96 L345 112 L330 118 L90 118 L80 110 L80 96 Z"/>
+        <rect class="gl" x="158" y="70" width="64" height="18" rx="2"/>
+        <circle class="crimsonDot" cx="190" cy="79" r="3"/>
+        <path class="gl" d="M300 118 L326 118 L332 206 L296 206 Z"/>
+        <rect class="gl-thin" x="302" y="120" width="22" height="70"/>
+        <path class="gl-thin" d="M220 118 L220 150 L274 150 L274 126"/>
+        <g class="part" tabindex="0" data-key="c9-slide" role="button" aria-label="Slide">
+          <rect class="hit" x="70" y="84" width="290" height="40"/>
+          <path class="leader" d="M170 88 L120 30 L60 30"/>
+          <circle class="dot" cx="170" cy="88" r="4"/>
+          <text class="lab" x="22" y="28">SLIDE</text>
+        </g>
+        <g class="part" tabindex="0" data-key="c9-optic" role="button" aria-label="Optic">
+          <rect class="hit" x="150" y="56" width="80" height="24"/>
+          <path class="leader" d="M190 66 L250 30 L300 30"/>
+          <circle class="dot" cx="190" cy="66" r="4"/>
+          <text class="lab" x="252" y="28">REFLEX OPTIC</text>
+        </g>
+        <g class="part" tabindex="0" data-key="c9-grip" role="button" aria-label="Grip frame">
+          <rect class="hit" x="296" y="118" width="38" height="90"/>
+          <path class="leader" d="M315 170 L360 170 L380 190"/>
+          <circle class="dot" cx="315" cy="170" r="4"/>
+          <text class="lab" x="300" y="212">GRIP FRAME</text>
+        </g>
+        <g class="part" tabindex="0" data-key="c9-mag" role="button" aria-label="Magazine">
+          <rect class="hit" x="300" y="120" width="26" height="72"/>
+          <path class="leader" d="M313 140 L360 110 L390 110"/>
+          <circle class="dot" cx="313" cy="140" r="4"/>
+          <text class="lab" x="330" y="104">MAGAZINE</text>
+        </g>
+      </svg>
+    </div>
+    <div class="plate">
+      <h3>ONYX EDGE V1 (FLIPPER)</h3>
+      <svg viewBox="0 0 420 240" role="img" aria-label="Onyx Edge wireframe with part nodes">
+        <line class="cross" x1="0" y1="120" x2="420" y2="120"/>
+        <line class="cross" x1="210" y1="0" x2="210" y2="240"/>
+        <rect class="gl" x="60" y="104" width="130" height="34" rx="6"/>
+        <path class="gl" d="M190 106 L330 108 L378 120 L330 138 L190 138 Z"/>
+        <path class="gl-thin" d="M190 106 L330 108"/>
+        <rect class="gl-thin" x="110" y="86" width="42" height="14" rx="2"/>
+        <circle class="gl-thin" cx="140" cy="121" r="5"/>
+        <rect class="gl-thin" x="70" y="140" width="110" height="6"/>
+        <g class="part" tabindex="0" data-key="oe-blade" role="button" aria-label="Blade">
+          <rect class="hit" x="190" y="104" width="190" height="36"/>
+          <path class="leader" d="M290 122 L300 30 L340 30"/>
+          <circle class="dot" cx="290" cy="122" r="4"/>
+          <text class="lab" x="300" y="24">BLADE</text>
+        </g>
+        <g class="part" tabindex="0" data-key="oe-flipper" role="button" aria-label="Flipper tab">
+          <rect class="hit" x="108" y="82" width="46" height="18"/>
+          <path class="leader" d="M131 86 L80 40 L40 40"/>
+          <circle class="dot" cx="131" cy="86" r="4"/>
+          <text class="lab" x="20" y="36">FLIPPER TAB</text>
+        </g>
+        <g class="part" tabindex="0" data-key="oe-pivot" role="button" aria-label="Pivot">
+          <rect class="hit" x="132" y="113" width="18" height="18"/>
+          <path class="leader" d="M140 121 L140 180 L200 200"/>
+          <circle class="dot" cx="140" cy="121" r="4"/>
+          <text class="lab" x="200" y="204">PIVOT</text>
+        </g>
+        <g class="part" tabindex="0" data-key="oe-handle" role="button" aria-label="Handle">
+          <rect class="hit" x="60" y="104" width="110" height="34"/>
+          <path class="leader" d="M100 138 L100 196 L40 220"/>
+          <circle class="dot" cx="100" cy="138" r="4"/>
+          <text class="lab" x="20" y="232">HANDLE</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div id="bp-info" aria-live="polite">
+    <p class="t">SELECT A PART NODE</p>
+    <p class="b">Hover or tap a node on either wireframe to see its spec.</p>
+  </div>
+</section>
 </main>
 <footer>Red Note Dossier. Canonical content from Notion, Dossier Site Content.</footer>
 <script>
@@ -80,6 +231,7 @@ var SAVED = 0;
   document.getElementById('fund-pct').textContent = pct.toFixed(1) + '%';
   document.getElementById('fund-track').setAttribute('aria-valuenow', pct.toFixed(1));
 })();
+
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function inline(s){
   s = esc(s);
@@ -122,30 +274,74 @@ function build(buckets){
   var keys = ['tab1','tab2','tab3','tab4','tab5','tab6'];
   var html = '';
   keys.forEach(function(k, i){
-    html += '<section id="' + k + '"' + (i===0?' class="active"':'') + '>' + buckets[k].join('\n') + '</section>';
+    html += "<section id='" + k + "'" + (i===0?" class='active'":'') + '>' + buckets[k].join('\n') + '</section>';
   });
   return html;
 }
+
+// Tab switching
+function showTab(id){
+  document.querySelectorAll('nav button[data-tab]').forEach(function(b){ b.classList.toggle('active', b.dataset.tab === id); });
+  document.querySelectorAll('main section').forEach(function(s){ s.classList.toggle('active', s.id === id); });
+}
+function bindNav(){
+  document.querySelectorAll('nav button[data-tab]').forEach(function(btn){
+    btn.addEventListener('click', function(){ showTab(btn.dataset.tab); });
+  });
+}
+
+// Blueprint Mode
+var bpToggle = document.getElementById('bp-toggle');
+function setBlueprint(on){
+  document.body.classList.toggle('bp', on);
+  bpToggle.checked = on;
+  try { localStorage.setItem('redNoteBlueprint', on ? '1' : '0'); } catch(e) {}
+  if(!on && document.getElementById('bpview').classList.contains('active')){ showTab('tab1'); }
+}
+bpToggle.addEventListener('change', function(){ setBlueprint(bpToggle.checked); });
+try { setBlueprint(localStorage.getItem('redNoteBlueprint') === '1'); } catch(e) { setBlueprint(false); }
+
+// Blueprint viewer: part spec readout
+var SPECS = {
+  'c9-slide':   ['COVERT-9 / SLIDE', 'Matte black slide. Crimson micro reflex optic (3 MOA) mounted on the slide.'],
+  'c9-optic':   ['COVERT-9 / REFLEX OPTIC', 'Crimson Micro Reflex, 3 MOA. Crimson reflex dot aiming point.'],
+  'c9-grip':    ['COVERT-9 / GRIP FRAME', 'Lightweight tactical frame. Total weight 1.9 lbs. Primary carry: 9mm 124gr +P subsonic hollow point (suppressed-ready). Secondary mag: frangible penetrator rounds.'],
+  'c9-mag':     ['COVERT-9 / MAGAZINE', 'Capacity 17+1 (17 rounds in the magazine plus 1 chambered). Threat rating 40.'],
+  'oe-blade':   ['ONYX EDGE V1 / BLADE', '3.4 inch reverse tanto blade. Steel: CPM-20CV. Source: operator brief.'],
+  'oe-flipper': ['ONYX EDGE V1 / FLIPPER TAB', 'Flipper opening tab. Detail not yet confirmed in Notion. Illustrative only.'],
+  'oe-pivot':   ['ONYX EDGE V1 / PIVOT', 'Pivot point for the flipper action. Detail not yet confirmed in Notion. Illustrative only.'],
+  'oe-handle':  ['ONYX EDGE V1 / HANDLE', 'Handle and scales. Material and dimensions not yet confirmed in Notion. Illustrative only.']
+};
+function showSpec(key, el){
+  var s = SPECS[key] || ['PART', 'No spec recorded.'];
+  document.querySelectorAll('.bpv .part.sel').forEach(function(p){ p.classList.remove('sel'); });
+  if(el){ el.classList.add('sel'); }
+  document.querySelector('#bp-info .t').textContent = s[0];
+  document.querySelector('#bp-info .b').textContent = s[1];
+}
+document.querySelectorAll('.bpv .part').forEach(function(p){
+  var key = p.getAttribute('data-key');
+  p.addEventListener('mouseenter', function(){ showSpec(key, p); });
+  p.addEventListener('focus', function(){ showSpec(key, p); });
+  p.addEventListener('click', function(){ showSpec(key, p); });
+  p.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); showSpec(key, p); } });
+});
+
+// Load content
 fetch('content/dossier.md', {cache:'no-store'})
   .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
   .then(function(md){
-    document.getElementById('content').innerHTML = build(render(md));
+    var holder = document.getElementById('content');
+    holder.innerHTML = build(render(md));
     document.getElementById('status').style.display = 'none';
+    holder.querySelectorAll('section').forEach(function(s){ s.classList.remove('active'); });
+    holder.querySelector('section#tab1').classList.add('active');
     bindNav();
   })
   .catch(function(err){
     document.getElementById('status').textContent = 'Could not load dossier content (' + err.message + ').';
+    bindNav();
   });
-function bindNav(){
-  document.querySelectorAll('nav button').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');});
-      document.querySelectorAll('section').forEach(function(s){s.classList.remove('active');});
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-    });
-  });
-}
 </script>
 </body>
 </html>
