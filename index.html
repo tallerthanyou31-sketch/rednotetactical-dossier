@@ -7,11 +7,21 @@
 <style>
 :root{--crimson:#7a0f0f;--obsidian:#0b0b0d;--charcoal:#1c1c20;--ink:#e8e6e3;--muted:#9a9698;}
 *{box-sizing:border-box}
-body{margin:0;background:var(--obsidian);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+body{margin:0;background:var(--obsidian);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;padding-top:58px}
+#fund{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--obsidian);border-bottom:2px solid var(--crimson);padding:8px 20px 6px}
+#fund .row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.78rem;letter-spacing:.08em;color:var(--ink);margin-bottom:5px;flex-wrap:wrap}
+#fund .label{font-weight:700}
+#fund .amount{color:var(--muted);font-variant-numeric:tabular-nums}
+#fund .status{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.72rem}
+.node{width:9px;height:9px;border-radius:50%;background:#c0392b;box-shadow:0 0 0 0 rgba(192,57,43,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.7)}70%{box-shadow:0 0 0 8px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
+#fund .track{position:relative;height:12px;background:var(--obsidian);border:1px solid var(--crimson);border-radius:2px;overflow:hidden}
+#fund .fill{height:100%;width:0%;background:var(--crimson);transition:width .6s ease}
+#fund .pct{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:.65rem;color:var(--ink)}
 header{background:linear-gradient(135deg,var(--crimson),var(--obsidian));padding:32px 20px;border-bottom:2px solid var(--crimson)}
 header h1{margin:0;font-size:2rem;letter-spacing:.06em}
 header p{margin:6px 0 0;color:var(--muted)}
-nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:var(--charcoal);position:sticky;top:0}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:var(--charcoal);position:sticky;top:58px;z-index:50}
 nav button{background:transparent;color:var(--ink);border:1px solid var(--crimson);padding:8px 14px;cursor:pointer;border-radius:4px;font-size:.95rem}
 nav button.active,nav button:hover{background:var(--crimson)}
 main{max-width:900px;margin:0 auto;padding:24px 20px 60px}
@@ -26,9 +36,21 @@ blockquote{color:var(--muted);border-left:3px solid var(--crimson);margin:0;padd
 a{color:#d9a3a3}
 footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
 #status{color:var(--muted);padding:20px}
+@media (max-width:600px){body{padding-top:70px}nav{top:70px}}
 </style>
 </head>
 <body>
+<div id="fund">
+  <div class="row">
+    <span class="label">HELLCAT SRT WIDEBODY FUND</span>
+    <span class="amount" id="fund-amount">$0 / $95,000</span>
+    <span class="status"><span class="node" aria-hidden="true"></span>REVENUE PIPELINE</span>
+  </div>
+  <div class="track" role="progressbar" aria-label="Hellcat fund progress" aria-valuemin="0" aria-valuemax="100" id="fund-track">
+    <div class="fill" id="fund-fill"></div>
+    <span class="pct" id="fund-pct">0%</span>
+  </div>
+</div>
 <header>
 <h1>RED NOTE DOSSIER</h1>
 <p>Tactical base dossier. Content loads from content/dossier.md, synced from Notion.</p>
@@ -47,6 +69,17 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
 </main>
 <footer>Red Note Dossier. Canonical content from Notion, Dossier Site Content.</footer>
 <script>
+// Hellcat fund. TARGET is the $95,000 SRT Widebody goal. SAVED is the current estimated balance in whole dollars; update this value when the balance changes.
+var TARGET = 95000;
+var SAVED = 0;
+(function(){
+  var pct = TARGET > 0 ? Math.min(100, Math.max(0, (SAVED / TARGET) * 100)) : 0;
+  var fmt = '$' + Math.round(SAVED).toLocaleString('en-US');
+  document.getElementById('fund-amount').textContent = fmt + ' / $' + TARGET.toLocaleString('en-US');
+  document.getElementById('fund-fill').style.width = pct.toFixed(2) + '%';
+  document.getElementById('fund-pct').textContent = pct.toFixed(1) + '%';
+  document.getElementById('fund-track').setAttribute('aria-valuenow', pct.toFixed(1));
+})();
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function inline(s){
   s = esc(s);
@@ -55,27 +88,19 @@ function inline(s){
   return s;
 }
 function render(md){
-  var lines = md.split(/\r?\n/), out = [], inList = false, inCard = false, sectionTitle = null;
-  var sections = {}, order = [];
-  function closeList(){ if(inList){ out.push('</ul>'); inList=false; } }
-  var current = 'tab1';
+  var lines = md.split(/\r?\n/);
   var h2Map = {
     'tab1': /Tab 1|Dossier/i, 'tab2': /Tab 2|Gear/i, 'tab3': /Tab 3|Threat/i,
     'tab4': /Tab 4|Field Log/i, 'tab5': /Tab 5|Base Status/i, 'tab6': /Hellcat/i
   };
   var buckets = {tab1:[],tab2:[],tab3:[],tab4:[],tab5:[],tab6:[]};
-  var buf = [];
-  function flushTo(key){ buckets[key] = buckets[key].concat(buf); buf = []; }
   var lastKey = 'tab1';
   var inListLocal = false;
   lines.forEach(function(raw){
     var line = raw;
     if(/^## /.test(line)){
       var title = line.replace(/^## /,'');
-      var key = null;
-      for(var k in h2Map){ if(h2Map[k].test(title)){ key=k; break; } }
-      if(key && /^Tab /.test(title)){ lastKey = key; }
-      else if(key){ lastKey = key; }
+      for(var k in h2Map){ if(h2Map[k].test(title)){ lastKey = k; break; } }
       buckets[lastKey].push('<h2>' + inline(title) + '</h2>');
       return;
     }
