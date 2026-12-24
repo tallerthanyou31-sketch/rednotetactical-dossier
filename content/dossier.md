@@ -1,5 +1,6 @@
-> Master content list for the site rebuild. Organized into the 5 dossier tabs.
-> Source: Notion, Dossier Site Content. Synced by the Poke automation. Do not edit by hand; edit the Notion page instead.
+> Source: Notion, Dossier Site Content. Synced automatically by Poke. Edit the Notion page, not this file.
+
+> Master content list for the site rebuild. Organized into the 5 dossier tabs.Live site (Vercel): https://rednotetactical-dossier-zo-v2.vercel.app (https://rednotetactical-dossier-zo-v2.vercel.app)Source repo: https://github.com/tallerthanyou31-sketch/rednotetactical-dossier (https://github.com/tallerthanyou31-sketch/rednotetactical-dossier)
 
 ## Tab 1: Dossier
 
@@ -26,7 +27,7 @@
 ### Power Budget
 
 - Battery: 1,500 Wh total (6-hour nominal at 250 W average).
-- Per-mode runtimes: Breach / Quarantine 450 W (about 3.3 h), Foresight / Architect 350 W (about 4.3 h), Shadow / Trauma 300 W (about 5 h).
+- Per-mode runtimes: Breach / Quarantine 450 W (~3.3 h), Foresight / Architect 350 W (~4.3 h), Shadow / Trauma 300 W (~5 h).
 - Average operational load: 250 W.
 - Protocol draw: Recon / Ghost 50 W, Foresight / Architect 350 W, Breach / Quarantine 450 W, Shadow / Trauma 300 W.
 - Gear draw: Mag-Grip boots 150 W continuous, Pneumatic helmet expansion 75 W, H.E.L.M. targeting array 45 W.
@@ -132,7 +133,7 @@ Dynamics: Encrypted field comms channel, civilian identities compartmentalized, 
 
 ## Hellcat Savings Plan
 
-Target: $95,000 for the Dodge Challenger SRT Hellcat (Matte Black Widebody). See the Goals page in Notion for the vehicle spec.
+Target: $95,000 for the Dodge Challenger SRT Hellcat (Matte Black Widebody). See the Goals page for the vehicle spec.
 
 Allocation:
 
@@ -145,3 +146,5 @@ Timeline:
 - With consistent bounties: approximately 3.5 years.
 
 Links: Red Note Base of Operations page (source for sectors) and Red Note page (source for dossier and suit specs).
+
+Goals
